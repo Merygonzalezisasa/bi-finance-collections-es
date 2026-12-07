@@ -87,6 +87,38 @@
   .tarjeta h3{font-size:1.05rem; font-weight:600; margin:0 0 6px;}
   .tarjeta p{font-size:.85rem; color:var(--gris); margin:0;}
 
+  /* ---------- del análisis a la decisión ---------- */
+  .decision{margin-top:48px;}
+  .decision .ambito{margin-bottom:4px;}
+  .decision h2{font-size:clamp(1.35rem,3vw,1.6rem); font-weight:600; margin:0 0 6px;}
+  .decision .subtitulo{color:var(--gris); margin:0 0 20px;}
+  .lista{display:flex; flex-direction:column; gap:12px;}
+  details{background:var(--blanco); border:1px solid var(--borde); border-radius:12px; overflow:hidden; transition:border-color .16s ease;}
+  details:hover, details[open]{border-color:var(--coral);}
+  summary{
+    list-style:none; cursor:pointer; padding:18px 22px;
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:18px; align-items:center;
+  }
+  summary::-webkit-details-marker{display:none;}
+  .num{font-size:1.1rem; font-weight:700; color:var(--coral); min-width:28px;}
+  .titulo h3{margin:0 0 2px; font-size:1.05rem; font-weight:600;}
+  .titulo p{margin:0; font-size:.88rem; color:var(--gris);}
+  .cifra{font-size:1.35rem; font-weight:600; color:var(--coral); white-space:nowrap; text-align:right;}
+  .flecha{width:18px; height:18px; color:var(--gris); transition:transform .18s ease;}
+  details[open] .flecha{transform:rotate(180deg);}
+  @media(max-width:620px){
+    summary{grid-template-columns:auto minmax(0,1fr) auto; gap:12px; padding:16px;}
+    .cifra{grid-column:2; text-align:left; font-size:1.15rem;}
+    .flecha{grid-column:3; grid-row:1;}
+  }
+  .detalle{padding:4px 22px 22px 68px; border-top:1px solid var(--borde);}
+  @media(max-width:620px){.detalle{padding:4px 16px 18px;}}
+  .detalle h4{font-size:.74rem; letter-spacing:.06em; text-transform:uppercase; color:var(--gris); margin:18px 0 6px; font-weight:600;}
+  .detalle p, .detalle li{font-size:.93rem; color:#3A4A66; margin:0;}
+  .detalle ul{margin:0; padding-left:18px;}
+  .detalle li + li{margin-top:4px;}
+  .detalle b{color:var(--navy);}
+
   /* ---------- aviso de datos ---------- */
   .aviso{margin-top:28px; font-size:.8rem; color:var(--gris); text-align:center;}
 
@@ -193,6 +225,95 @@
     </a>
 
   </main>
+
+  <section class="decision">
+    <p class="ambito">Del análisis a la decisión</p>
+    <h2>Aplicaciones empresariales del proyecto</h2>
+    <p class="subtitulo">Cuatro usos del análisis para la gestión financiera, con los datos del proyecto.</p>
+    <div class="lista">
+    <details>
+      <summary>
+        <span class="num">01</span>
+        <div class="titulo"><h3>Gestión de tesorería</h3><p>Evaluar los retrasos de cobro en diferentes contextos macroeconómicos.</p></div>
+        <span class="cifra">5,47&nbsp;M€</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Qué muestran los datos</h4>
+        <p>De los <b>5,47&nbsp;M€</b> vencidos, el <b>86&nbsp;%</b> supera los 90 días y los tramos intermedios están casi vacíos: la deuda no se
+          desliza, se atasca. Además hay dos riesgos distintos: <b>Construcción</b> acumula el 44&nbsp;% de la deuda vencida con solo el
+          15&nbsp;% de la facturación (riesgo de crédito), y el <b>sector público</b> paga tarde el 100&nbsp;% de sus facturas, con 25 días de
+          retraso medio, pero apenas deja impagos (riesgo de liquidez).</p>
+        <h4>Decisión</h4>
+        <ul>
+          <li>Separar los dos riesgos en el seguimiento: límites de crédito y garantías para Construcción; previsión de caja con
+            colchón para el sector público.</li>
+          <li>Centrar la gestión de cobro en los clientes que no pagan, no en recordatorios tempranos.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">02</span>
+        <div class="titulo"><h3>Riesgo comercial</h3><p>Identificar la concentración de ingresos y la dependencia de determinados clientes.</p></div>
+        <span class="cifra">58 de 120</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Qué muestran los datos</h4>
+        <p>Hacen falta <b>58 de los 120 clientes</b> (el 48,3&nbsp;%) para llegar al 80&nbsp;% de la facturación, y el mayor cliente pesa
+          solo un <b>4,1&nbsp;%</b>. No se cumple el 80/20: la cartera está mucho más atomizada de lo habitual.</p>
+        <h4>Decisión</h4>
+        <ul>
+          <li>El riesgo de dependencia de un cliente es bajo, pero el coste de gestión es alto: conviene automatizar la
+            facturación y el seguimiento de cobro.</li>
+          <li>Priorizar la atención comercial por segmento y sector, no por cliente individual.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">03</span>
+        <div class="titulo"><h3>Planificación financiera</h3><p>Identificar tendencias y desviaciones mediante comparativas temporales.</p></div>
+        <span class="cifra">0,95&nbsp;M€</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Qué muestran los datos</h4>
+        <p>Los servicios con cláusula de revisión por IPC subieron un <b>0,7&nbsp;%</b> de precio en dos años y medio mientras el IPC
+          acumulaba un <b>5,6&nbsp;%</b>: unos 244&nbsp;€ menos por factura y alrededor de <b>0,95&nbsp;M€ sin facturar</b>. Además, agosto factura
+          un 86&nbsp;% menos que la media del resto de meses.</p>
+        <h4>Decisión</h4>
+        <ul>
+          <li>Aplicar de forma sistemática la revisión de precios por IPC que ya recogen los contratos.</li>
+          <li>Incorporar la caída de agosto a la previsión de ingresos y de tesorería.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <span class="num">04</span>
+        <div class="titulo"><h3>Fiabilidad analítica</h3><p>Evitar conclusiones incorrectas derivadas de sesgos y agregaciones inadecuadas.</p></div>
+        <span class="cifra">+0,88 → −0,53</span>
+        <svg class="flecha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <div class="detalle">
+        <h4>Qué muestran los datos</h4>
+        <p>Sobre todo el periodo, la correlación entre el Euríbor y el retraso de cobro sale en <b>+0,88</b>; por tramos, es
+          +0,91 en 2024 y <b>−0,53</b> en 2025–2026: el dato global es espurio. Del mismo modo, el corporate tarda más en cobrar
+          (76 días frente a 46), pero medido contra su plazo pactado quien más se retrasa es la <b>pyme</b> (8,6 días frente a 3,5).</p>
+        <h4>Decisión</h4>
+        <ul>
+          <li>Medir el retraso contra el vencimiento pactado, no contra la fecha de emisión.</li>
+          <li>Revisar las correlaciones por periodos antes de convertirlas en política de cobros.</li>
+        </ul>
+      </div>
+    </details>
+    </div>
+  </section>
 
   <p class="aviso">La facturación y los clientes son sintéticos (empresa ficticia). El Euríbor (BCE), el IPC (INE),
     el tipo de cambio (Frankfurter) y los festivos (Nager.Date) son datos públicos reales.</p>
